@@ -1,0 +1,28 @@
+volumes:
+  mongo_data:
+
+services:
+  mongo_db:
+    image: mongo:latest
+    container_name: library_mongo_lab4
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo_admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: books
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+
+  api:
+    build: .
+    container_name: library_api_lab4
+    depends_on:
+      - mongo_db
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app

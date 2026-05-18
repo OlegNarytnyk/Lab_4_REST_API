@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+motor
+pydantic
+pydantic-settings
+pytest
+pytest-asyncio
+httpx
+mongomock-motor
+pydantic-mongo
